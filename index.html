@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bizim Hikâyemiz ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #190e19, #482438, #170f20);
+  color: white;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.container {
+  padding: 30px;
+  max-width: 450px;
+}
+
+.heart {
+  font-size: 85px;
+  animation: beat 1.2s infinite;
+  cursor: pointer;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: normal;
+  margin-top: 30px;
+}
+
+p {
+  color: #ead5df;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+button {
+  background: #d66b91;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  font-size: 16px;
+  margin-top: 25px;
+}
+
+#message {
+  display: none;
+  margin-top: 25px;
+  animation: appear 1s;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <h1>Bizim Hikâyemiz</h1>
+
+  <p>
+    Bazı hikâyeler anlatılmaz,
+    birlikte yaşanır.
+  </p>
+
+  <button onclick="showMessage()">
+    Kalbine dokun ❤️
+  </button>
+
+  <div id="message">
+    <h2>Sadece ikimize özel...</h2>
+    <p>
+      Bu küçük dünyanın en güzel yanı,
+      içinde senin olman.
+    </p>
+  </div>
+
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
