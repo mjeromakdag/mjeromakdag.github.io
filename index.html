@@ -11,18 +11,18 @@
 
 body {
   margin: 0;
+  padding: 30px 16px;
   min-height: 100vh;
-  padding: 30px 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  color: white;
   background: linear-gradient(145deg, #160d19, #49233c);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
 
-.container { max-width: 420px; width: 100%; }
+.container {
+  max-width: 480px;
+  margin: auto;
+}
 
 .heart {
   font-size: 75px;
@@ -30,54 +30,96 @@ body {
 }
 
 @keyframes beat {
-  50% { transform: scale(1.2); }
+  50% { transform: scale(1.18); }
 }
 
 h1 { color: #ffc5dc; }
 
 .counter {
-  margin: 28px 0;
-  padding: 22px 10px;
-  border-radius: 18px;
-  background: rgba(255,255,255,.09);
+  margin: 25px 0;
+  padding: 22px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.10);
+}
+
+.love-title {
+  color: #ffc5dc;
+  font-size: 23px;
+}
+
+.days {
+  font-size: 38px;
+  font-weight: bold;
+  color: white;
+  margin: 12px 0;
 }
 
 .timer {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
+  margin-top: 18px;
 }
 
 .unit {
   flex: 1;
-  padding: 12px 3px;
+  padding: 10px 3px;
   border-radius: 12px;
   background: rgba(255,255,255,.10);
 }
 
 .number {
   display: block;
-  font-size: 25px;
+  font-size: 22px;
   font-weight: bold;
 }
 
 small { color: #f5c5d9; }
 
+h2 {
+  color: #ffc5dc;
+  margin-top: 35px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid rgba(255,255,255,.2);
+}
+
 button {
   border: 0;
   border-radius: 25px;
-  padding: 14px 24px;
+  padding: 15px 25px;
+  margin-top: 25px;
   background: #e98bb5;
   color: white;
   font-size: 16px;
-  cursor: pointer;
 }
 
 #message {
   display: none;
-  margin-top: 22px;
-  line-height: 1.7;
+  margin: 22px 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.10);
   color: #ffd6e6;
+  line-height: 1.8;
+}
+
+.footer {
+  color: #ffc5dc;
+  margin-top: 35px;
+  font-size: 14px;
 }
 </style>
 </head>
@@ -91,13 +133,11 @@ button {
   <p>Bazı hikâyeler anlatılmaz, birlikte yaşanır.</p>
 
   <div class="counter">
-    <h3>Birlikte geçen zamanımız</h3>
+    <div class="love-title">Mustafa, Büşra'yı ❤️</div>
+    <div class="days"><span id="days">0</span> gündür</div>
+    <div class="love-title">seviyor...</div>
 
     <div class="timer">
-      <div class="unit">
-        <span class="number" id="days">0</span>
-        <small>GÜN</small>
-      </div>
       <div class="unit">
         <span class="number" id="hours">0</span>
         <small>SAAT</small>
@@ -112,34 +152,51 @@ button {
       </div>
     </div>
 
-    <p>14 Şubat 2023'ten beri... ❤️</p>
+    <p>1 Ocak 2023'ten beri, her geçen gün daha fazla. ❤️</p>
+  </div>
+
+  <h2>Birlikte biriktirdiğimiz anılar 📸</h2>
+
+  <div class="gallery">
+    <img src="01-ilk-anilar.jpg" alt="İlk anılarımız">
+    <img src="02-birlikte.jpg" alt="Birlikte">
+    <img src="03-guzel-bir-aksam.jpg" alt="Güzel bir akşam">
+    <img src="04-sehirde-biz.jpg" alt="Şehirde biz">
   </div>
 
   <button onclick="showMessage()">Kalbine dokun ❤️</button>
 
   <div id="message">
-    Sadece ikimize özel...<br>
-    Bu küçük dünyanın en güzel yanı, içinde senin olman. ❤️
+    Seni seviyorum Büşra. ❤️<br><br>
+    Birlikte geçirdiğimiz her gün benim için çok değerli.
+    İyi ki hayatımdasın. Daha yaşayacağımız nice güzel
+    anılarımız olsun. Seninle, her zaman...
+  </div>
+
+  <div class="footer">
+    Sonsuza kadar bizim hikâyemiz ❤️
   </div>
 
 </div>
 
 <script>
-const startDate = new Date(2023, 1, 14, 0, 0, 0);
+const startDate = new Date(2023, 0, 1, 0, 0, 0);
 
 function updateCounter() {
   const now = new Date();
-  let diff = Math.max(0, now - startDate);
+  const diff = Math.max(0, now - startDate);
 
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const minutes = Math.floor((diff % 3600000) / 60000);
-  const seconds = Math.floor((diff % 60000) / 1000);
+  document.getElementById("days").textContent =
+    Math.floor(diff / 86400000);
 
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = hours;
-  document.getElementById("minutes").textContent = minutes;
-  document.getElementById("seconds").textContent = seconds;
+  document.getElementById("hours").textContent =
+    Math.floor((diff % 86400000) / 3600000);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((diff % 3600000) / 60000);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((diff % 60000) / 1000);
 }
 
 function showMessage() {
