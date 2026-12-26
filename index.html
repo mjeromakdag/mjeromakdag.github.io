@@ -7,69 +7,77 @@
 <title>Bizim Hikâyemiz ❤️</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(145deg, #190e19, #482438, #170f20);
-  color: white;
-  font-family: Georgia, serif;
+  padding: 30px 18px;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(145deg, #160d19, #49233c);
 }
 
-.container {
-  padding: 30px;
-  max-width: 450px;
-}
+.container { max-width: 420px; width: 100%; }
 
 .heart {
-  font-size: 85px;
-  animation: beat 1.2s infinite;
-  cursor: pointer;
+  font-size: 75px;
+  animation: beat 1s infinite;
 }
 
 @keyframes beat {
-  0%, 100% { transform: scale(1); }
   50% { transform: scale(1.2); }
 }
 
-h1 {
-  font-size: 32px;
-  font-weight: normal;
-  margin-top: 30px;
+h1 { color: #ffc5dc; }
+
+.counter {
+  margin: 28px 0;
+  padding: 22px 10px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.09);
 }
 
-p {
-  color: #ead5df;
-  line-height: 1.8;
-  font-size: 17px;
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
 }
+
+.unit {
+  flex: 1;
+  padding: 12px 3px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.10);
+}
+
+.number {
+  display: block;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+small { color: #f5c5d9; }
 
 button {
-  background: #d66b91;
+  border: 0;
+  border-radius: 25px;
+  padding: 14px 24px;
+  background: #e98bb5;
   color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 14px 28px;
   font-size: 16px;
-  margin-top: 25px;
+  cursor: pointer;
 }
 
 #message {
   display: none;
-  margin-top: 25px;
-  animation: appear 1s;
-}
-
-@keyframes appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  margin-top: 22px;
+  line-height: 1.7;
+  color: #ffd6e6;
 }
 </style>
 </head>
@@ -80,30 +88,66 @@ button {
   <div class="heart">❤️</div>
 
   <h1>Bizim Hikâyemiz</h1>
+  <p>Bazı hikâyeler anlatılmaz, birlikte yaşanır.</p>
 
-  <p>
-    Bazı hikâyeler anlatılmaz,
-    birlikte yaşanır.
-  </p>
+  <div class="counter">
+    <h3>Birlikte geçen zamanımız</h3>
 
-  <button onclick="showMessage()">
-    Kalbine dokun ❤️
-  </button>
+    <div class="timer">
+      <div class="unit">
+        <span class="number" id="days">0</span>
+        <small>GÜN</small>
+      </div>
+      <div class="unit">
+        <span class="number" id="hours">0</span>
+        <small>SAAT</small>
+      </div>
+      <div class="unit">
+        <span class="number" id="minutes">0</span>
+        <small>DAKİKA</small>
+      </div>
+      <div class="unit">
+        <span class="number" id="seconds">0</span>
+        <small>SANİYE</small>
+      </div>
+    </div>
+
+    <p>14 Şubat 2023'ten beri... ❤️</p>
+  </div>
+
+  <button onclick="showMessage()">Kalbine dokun ❤️</button>
 
   <div id="message">
-    <h2>Sadece ikimize özel...</h2>
-    <p>
-      Bu küçük dünyanın en güzel yanı,
-      içinde senin olman.
-    </p>
+    Sadece ikimize özel...<br>
+    Bu küçük dünyanın en güzel yanı, içinde senin olman. ❤️
   </div>
 
 </div>
 
 <script>
+const startDate = new Date(2023, 1, 14, 0, 0, 0);
+
+function updateCounter() {
+  const now = new Date();
+  let diff = Math.max(0, now - startDate);
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+}
+
 function showMessage() {
   document.getElementById("message").style.display = "block";
 }
+
+updateCounter();
+setInterval(updateCounter, 1000);
 </script>
 
 </body>
